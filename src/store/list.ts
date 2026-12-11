@@ -156,11 +156,10 @@ export default defineStore("list", ()=>{
       }
     })
     if(response.ok){
-      getList();
+      await getList();
     }else if(response.msg=="令牌已过期"){
       if(!retry && await store.refreshToken()){
-        add(item, true);
-        return;
+        return add(item, true);
       }
     }else{
       toast.add({ severity: 'error', summary: '更新失败', detail: response.msg, life: 3000 });
@@ -182,11 +181,10 @@ export default defineStore("list", ()=>{
       }
     })
     if(response.ok){
-      getList();
+      await getList();
     }else if(response.msg=="令牌已过期"){
       if(!retry && await store.refreshToken()){
-        minus(item, true);
-        return;
+        return minus(item, true);
       }
     }else{
       toast.add({ severity: 'error', summary: '更新失败', detail: response.msg, life: 3000 });

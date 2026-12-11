@@ -53,9 +53,9 @@
           <div class="progress_area">
             <ProgressBar :class="percent(item)==100 ? 'finished':'progress'" :value="percent(item)" :showValue="false" />
             <div class="counter">
-              <Button severity="secondary" size="small" @click="list.minus(item)" :disabled="item.now<=0" icon="pi pi-minus" style="font-size: 12px;"></Button>
+              <Button severity="secondary" size="small" @click="changeEpisode(item, 'minus')" :disabled="item.now<=0" icon="pi pi-minus" style="font-size: 12px;"></Button>
               <div class="episode_count">{{ item.now }}集</div>
-              <Button severity="secondary" size="small" @click="list.add(item)" :disabled="item.now>=list.analyseEpisode(item)" style="font-size: 12px;" icon="pi pi-plus"></Button>
+              <Button severity="secondary" size="small" @click="changeEpisode(item, 'add')" :disabled="item.now>=list.analyseEpisode(item)" style="font-size: 12px;" icon="pi pi-plus"></Button>
             </div>
           </div>
           <div class="item_actions">
@@ -85,9 +85,9 @@
           </div>
           <div class="desktop_item_controls">
             <div class="desktop_counter">
-              <Button size="small" class="desktop_counter_button" severity="secondary" variant="text" @click="list.minus(item)" :disabled="item.now<=0" icon="pi pi-minus" />
+              <Button size="small" class="desktop_counter_button" severity="secondary" variant="text" @click="changeEpisode(item, 'minus')" :disabled="item.now<=0" icon="pi pi-minus" />
               <div class="desktop_episode_count">{{ item.now }}</div>
-              <Button size="small" class="desktop_counter_button" severity="secondary" variant="text" @click="list.add(item)" :disabled="item.now>=list.analyseEpisode(item)" icon="pi pi-plus" />
+              <Button size="small" class="desktop_counter_button" severity="secondary" variant="text" @click="changeEpisode(item, 'add')" :disabled="item.now>=list.analyseEpisode(item)" icon="pi pi-plus" />
             </div>
             <ButtonGroup class="desktop_item_actions">
               <Button size="small" severity="secondary" variant="text" v-tooltip.top="'编辑'" @click="editRef.showEditHandler(item)" icon="pi pi-pen-to-square" />
@@ -333,6 +333,24 @@ function statusClass(item: ListItem): string{
 
 const percent=(item: ListItem)=>{
   return list.calProgress(item);
+}
+
+const pendingActions=new Set<string>();
+
+async function changeEpisode(item: ListItem, action: 'add' | 'minus'){
+  if(pendingActions.has(item.id)){
+    return;
+  }
+  pendingActions.add(item.id);
+  try{
+    if(action=='add'){
+      await list.add(item);
+    }else{
+      await list.minus(item);
+    }
+  }finally{
+    pendingActions.delete(item.id);
+  }
 }
 
 onMounted(async ()=>{
