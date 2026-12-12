@@ -4,6 +4,7 @@
       <img src="/icon.svg" alt="" width="100px">
       <div class="title">Anime Helper</div>
       <div class="version">v{{ version }}</div>
+      <Button label="GitHub" icon="fa-brands fa-github" size="small" variant="text" severity="secondary" class="mt-2"/>
     </div>
   </Dialog>
 </template>
@@ -13,6 +14,7 @@ import axios from 'axios';
 import { Dialog } from 'primevue';
 import { onMounted, ref } from 'vue';
 import hostname from '../env/hostname';
+import { Button } from 'primevue';
 
 const showAbout=ref(false);
 const version=ref("");
