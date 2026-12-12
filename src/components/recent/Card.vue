@@ -22,8 +22,15 @@
         </div>
       </div>
 
-      <div class="recent_card_title line-clamp-2" v-tooltip.top="{ value: item.title, showDelay: 500 }">
-        {{ displayTitle }}
+      <div class="recent_card_titles">
+        <div class="recent_card_title line-clamp-2" v-tooltip.top="{ value: item.title, showDelay: 500 }">
+          {{ displayTitle }}
+        </div>
+        <div
+          v-if="!showFullTitle"
+          class="recent_card_subtitle"
+          v-tooltip.top="{ value: item.title, showDelay: 500 }"
+        >{{ item.title }}</div>
       </div>
 
       <div class="recent_card_tags" v-if="titleTags.bottom.length">
@@ -168,6 +175,12 @@ function formatBytes(bytes: number): string {
 .recent_card_info_item i{
   font-size: 12px;
 }
+.recent_card_titles{
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
 .recent_card_title{
   min-width: 0;
   font-size: .95rem;
@@ -177,6 +190,15 @@ function formatBytes(bytes: number): string {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+.recent_card_subtitle{
+  min-width: 0;
+  font-size: 12px;
+  color: var(--p-text-muted-color);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  user-select: none;
 }
 .recent_card_actions{
   flex: 0 0 auto;
