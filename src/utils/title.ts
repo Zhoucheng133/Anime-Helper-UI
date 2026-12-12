@@ -126,14 +126,22 @@ function parseEpisode(title: string, tokens: string[]): string {
   const english = title.match(/(?:^|[^0-9a-z])EP?(\d{1,4})(?:v\d+)?(?:\s*[-–—~～]\s*EP?(\d{1,4})(?:v\d+)?)?(?=$|[^0-9a-z])/i);
   if (english) return `第${formatRange(english[1], english[2])}话`;
 
+  const seasonRange = title.match(/S(\d{1,2})\s*[^\d]{0,4}\s*(\d{1,4})\s*[-–—~～]\s*(\d{1,4})/i);
+  if (seasonRange) return `第${formatRange(seasonRange[2], seasonRange[3])}话`;
+
   const dash = title.match(/(?:^|\s)-\s*(\d{1,4})(?:v\d+)?(?:\s*[-–—~～]\s*(\d{1,4})(?:v\d+)?)?(?=\s|$|\[|【|\(|合集|全集|Fin)/);
   if (dash) return `第${formatRange(dash[1], dash[2])}话`;
 
   const token = tokens
     .map((item) => item.replace(/(?:合集|全集|Fin)$/i, "").trim())
     .find((item) => /^\d{1,3}(?:v\d+)?(?:\s*[-–—~～]\s*\d{1,3}(?:v\d+)?)?$/.test(item));
+  if (token) return `第${token.replace(/v\d+/gi, "").replace(/\s*[-–—~～]\s*/g, "-")}话`;
 
-  return token ? `第${token.replace(/v\d+/gi, "").replace(/\s*[-–—~～]\s*/g, "-")}话` : "";
+  const ranges = Array.from(
+    title.matchAll(/(?:\s|\||｜)(\d{1,4})\s*[-–—~～]\s*(\d{1,4})(?=\s*$|\s*[\[【(])/g),
+  );
+  const range = ranges[ranges.length - 1];
+  return range ? `第${formatRange(range[1], range[2])}话` : "";
 }
 
 /**
@@ -179,8 +187,10 @@ function parseContainer(title: string): string {
 function findCutIndex(text: string): number {
   const patterns: RegExp[] = [
     /\bS\d{1,2}E\d{1,4}(?:v\d+)?\b/i,
+    /\bS\d{1,2}\b(?=\s*[|｜/+＋]|\s|$)/i,
     /第\s*\d{1,4}(?:\s*[-–—~～]\s*\d{1,4})?\s*[话話集]/,
     /\bEP?\d{1,4}(?:v\d+)?(?:\s*[-–—~～]\s*EP?\d{1,4}(?:v\d+)?)?\b/i,
+    /(?:\s|\||｜)\d{1,4}\s*[-–—~～]\s*\d{1,4}(?=\s*$|\s*[\[【(])/,
     /(?:^|\s)-\s*\d{1,4}(?:v\d+)?(?:\s*[-–—~～]\s*\d{1,4}(?:v\d+)?)?(?=\s|$|\[|【|\(|合集|全集|Fin)/,
     /[\[【]\s*\d{1,3}(?:v\d+)?(?:\s*[-–—~～]\s*\d{1,3}(?:v\d+)?)?\s*(?:合集|全集|Fin)?\s*[\]】]/i,
     /[\[【][^\]】]*(?:(?:4320|2160|1440|1080|720|480)p|\d{3,4}\s*[x×]\s*\d{3,4})[^\]】]*[\]】]/i,
