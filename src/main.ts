@@ -8,6 +8,7 @@ import { createPinia } from 'pinia';
 import router from './router';
 import { ConfirmationService, ToastService, Tooltip } from 'primevue';
 import 'primeicons/primeicons.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
 
 const color="sky";
 const MyPreset = definePreset(Aura, {
