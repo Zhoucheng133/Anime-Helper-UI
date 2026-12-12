@@ -1,10 +1,11 @@
 <template>
   <div class="page">
     <div class="topbar">
-      <Select size="small" :options="typeOptions" v-model="type" optionLabel="name" option-value="code" :fluid="false" @change="load"/>
-      <InputText size="small" v-model="searchKey"/>
+      <Select class="topbar_type" size="small" :options="typeOptions" v-model="type" optionLabel="name" option-value="code" :fluid="false" @change="load"/>
+      <InputText class="topbar_search" size="small" v-model="searchKey"/>
       <Button variant="text" size="small" @click="refresh" style="width: 35px; height: 35px;" icon="pi pi-refresh" v-tooltip.left="'刷新'" />
     </div>
+    <ListMeta v-model:full-title="showFullTitle" :count="searchRecnt.length" />
     <div v-if="loading" class="empty">
       <div class="add_tip">
         <i class="pi pi-spin pi-spinner" style="font-size: 20px"></i> 
@@ -16,6 +17,7 @@
         v-for="item in searchRecnt"
         :key="item.magnet"
         :item="item"
+        :show-full-title="showFullTitle"
         @copy="copyHandler"
         @add="addHandler"
       />
@@ -32,10 +34,12 @@ import { computed, onMounted, ref } from 'vue';
 import Add from '../components/recent/Add.vue';
 import Copy from '../components/recent/Copy.vue';
 import RecentCard from '../components/recent/Card.vue';
+import ListMeta from '../components/recent/ListMeta.vue';
 const toast=useToast();
 const addRef=ref();
 const searchKey=ref("");
 const loading=ref(false);
+const showFullTitle=ref(false);
 const recent=recentStore();
 
 document.title="AnimeHelper | 最近更新";
@@ -110,21 +114,38 @@ onMounted(async ()=>{
 }
 .topbar{
   margin-top: 10px;
-  display: grid;
-  grid-template-columns: 130px 1fr 35px;
+  display: flex;
   gap: 10px;
   align-items: center;
 }
+.topbar_type{
+  width: 130px;
+  flex: 0 0 130px;
+}
+.topbar_search{
+  flex: 1;
+  min-width: 0;
+}
 @media screen and (max-width: 600px) {
   .topbar {
-    grid-template-columns: 100px 1fr 35px;
     gap: 6px;
+  }
+  .topbar_type {
+    width: 100px;
+    flex: 0 0 100px;
   }
 }
 .item_list{
   margin-top: 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  overflow: hidden;
+  border: 1px solid var(--p-surface-200);
+  border-radius: 16px;
+  background: var(--p-surface-0);
+}
+.helper-page-dark .item_list{
+  border-color: var(--p-surface-700);
+  background: var(--p-surface-900);
 }
 </style>

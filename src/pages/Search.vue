@@ -6,6 +6,7 @@
         <Button @click="()=>searchHandler()">搜索</Button>
       </InputGroup>
     </div>
+    <ListMeta v-model:full-title="showFullTitle" :count="result.length" />
     <div v-if="loading" class="empty">
       <div class="add_tip">
         <i class="pi pi-spin pi-spinner" style="font-size: 20px"></i> 
@@ -17,6 +18,7 @@
         v-for="item in result"
         :key="item.magnet"
         :item="item"
+        :show-full-title="showFullTitle"
         @copy="copyHandler"
         @add="addHandler"
       />
@@ -44,6 +46,7 @@ import Store from '../store';
 import Add from '../components/recent/Add.vue';
 import Copy from '../components/recent/Copy.vue';
 import RecentCard from '../components/recent/Card.vue';
+import ListMeta from '../components/recent/ListMeta.vue';
 // import Loading from '../components/Loading.vue';
 const addRef=ref();
 const toast=useToast();
@@ -52,6 +55,7 @@ const store=Store();
 document.title="AnimeHelper | 搜索";
 
 const loading=ref(false);
+const showFullTitle=ref(false);
 
 const searchKey = ref("");
 
@@ -102,7 +106,14 @@ const addHandler=(item: DownloadItem)=>{
   margin-top: 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  overflow: hidden;
+  border: 1px solid var(--p-surface-200);
+  border-radius: 16px;
+  background: var(--p-surface-0);
+}
+.helper-page-dark .item_list{
+  border-color: var(--p-surface-700);
+  background: var(--p-surface-900);
 }
 .empty{
   height: 100%;
