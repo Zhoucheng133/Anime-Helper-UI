@@ -35,11 +35,21 @@
         >{{ tag.label }}</RecentTag>
       </div>
     </div>
-
+    
     <ButtonGroup class="recent_card_actions">
-      <Button severity="secondary" icon="pi pi-link" style="font-size: 12px;" v-tooltip.top="'磁力链接'" @click="emit('copy', item)" />
-      <Button severity="secondary" label="添加至" style="font-size: 12px;" v-tooltip.top="'添加至下载器'" @click="emit('add', item)" />
-      <Button severity="secondary" v-tooltip.top="'下载'" @click="downloadHandler">
+      <Button severity="secondary" variant="outlined" @click="emit('copy', item)" style="font-size: 13px;">
+        <div class="flex items-center">
+          <i class="fa-solid fa-magnet"></i>
+          <div class="ml-1">磁力</div>
+        </div>
+      </Button>
+      <Button severity="secondary" variant="outlined" style="font-size: 13px;" @click="emit('add', item)">
+        <div class="flex items-center">
+          <i class="fa-solid fa-plus"></i>
+          <div class="ml-1">添加</div>
+        </div>
+      </Button>
+      <Button severity="secondary" variant="outlined" v-tooltip.top="'下载'" @click="downloadHandler">
         <i class="pi pi-download" style="font-size: 12px;" />
       </Button>
     </ButtonGroup>
