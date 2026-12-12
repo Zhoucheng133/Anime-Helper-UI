@@ -1,5 +1,5 @@
 <template>
-  <div class="recent_card">
+  <div class="recent_card" :class="{ recent_card_mobile: mobile }">
     <div class="recent_card_main">
       <div class="recent_card_meta">
         <div class="recent_card_tags" v-if="titleTags.top.length">
@@ -37,20 +37,20 @@
     </div>
     
     <ButtonGroup class="recent_card_actions">
-      <Button severity="secondary" variant="outlined" @click="emit('copy', item)" style="font-size: 13px;">
+      <Button severity="secondary" variant="outlined" @click="emit('copy', item)" style="font-size: 13px;" :size="mobile?'small':'large'">
         <div class="flex items-center">
           <i class="fa-solid fa-magnet"></i>
           <div class="ml-1">磁力</div>
         </div>
       </Button>
-      <Button severity="secondary" variant="outlined" style="font-size: 13px;" @click="emit('add', item)">
+      <Button severity="secondary" variant="outlined" style="font-size: 13px;" @click="emit('add', item)" :size="mobile?'small':'large'">
         <div class="flex items-center">
           <i class="fa-solid fa-plus"></i>
           <div class="ml-1">添加</div>
         </div>
       </Button>
-      <Button severity="secondary" variant="outlined" v-tooltip.top="'下载'" @click="downloadHandler">
-        <i class="pi pi-download" style="font-size: 12px;" />
+      <Button severity="secondary" variant="outlined" v-tooltip.top="'下载'" @click="downloadHandler" :size="mobile?'small':'large'">
+        <i class="fa-solid fa-download" style="font-size: 12px;" />
       </Button>
     </ButtonGroup>
   </div>
@@ -58,11 +58,16 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue';
+import Store from '../../store';
 import { Button, ButtonGroup, useConfirm } from 'primevue';
 import dayjs from 'dayjs';
 import recentStore, { type DownloadItem } from '../../store/recent';
 import { parseAnimeTitle, parseTitleTags } from '../../utils/title';
 import RecentTag from './Tag.vue';
+import { storeToRefs } from 'pinia';
+
+const store=Store();
+const { mobile }=storeToRefs(store);
 
 const props = withDefaults(defineProps<{
   item: DownloadItem;
@@ -176,5 +181,13 @@ function formatBytes(bytes: number): string {
 .recent_card_actions{
   flex: 0 0 auto;
   align-self: center;
+}
+.recent_card_mobile{
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.recent_card_mobile .recent_card_actions{
+  align-self: flex-end;
 }
 </style>
