@@ -182,7 +182,9 @@ function formatBytes(bytes: number): string {
   gap: 2px;
 }
 .recent_card_title{
+  width: fit-content;
   min-width: 0;
+  max-width: 100%;
   font-size: .95rem;
   font-weight: 500;
   color: var(--p-text-color);
