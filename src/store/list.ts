@@ -66,6 +66,9 @@ export default defineStore("list", ()=>{
 
   const selectedWeekday=ref<number | ''>('');
 
+  const searchExpanded=ref(false);
+  const weekdayExpanded=ref(false);
+
   const length=ref(0);
 
   const keyword=ref("");
@@ -403,6 +406,8 @@ export default defineStore("list", ()=>{
     selectedFilter,
     filters,
     selectedWeekday,
+    searchExpanded,
+    weekdayExpanded,
     weekdays,
     length,
     list,

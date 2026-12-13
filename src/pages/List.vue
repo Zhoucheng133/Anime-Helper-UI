@@ -143,8 +143,6 @@ import { storeToRefs } from 'pinia';
 document.title="AnimeHelper | 列表";
 
 const loading=ref(true);
-const searchExpanded=ref(false);
-const weekdayExpanded=ref(false);
 const confirm = useConfirm();
 const toast = useToast();
 const list=listStore();
@@ -155,6 +153,7 @@ const bindRef=ref();
 const sortmenuRef=ref();
 const store=Store();
 const mobile=storeToRefs(store).mobile;
+const { searchExpanded, weekdayExpanded }=storeToRefs(list);
 const sort=storeToRefs(list).sort;
 const weekdayOptions=computed(()=>[{ name: '无更新周', code: -1 }, ...list.weekdays]);
 
